@@ -66,6 +66,8 @@ body.top { height: 100vh; height: 100svh; overflow: hidden; }
 }
 .slide.is-on { opacity: 1; animation: kb 12s linear forwards; }
 @keyframes kb { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+.top-video { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.top-video[hidden] { display: none; }
 .shade { position: absolute; inset: 0; z-index: 2147483000; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.5)); }
 .hd-top { position: fixed; top: 0; left: 0; right: 0; }
 .top-main { position: fixed; left: var(--pad); right: var(--pad); top: 47%; transform: translateY(-50%); z-index: 3; }
