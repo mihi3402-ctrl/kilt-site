@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Disallow: /works/d/
+Disallow: /works/list.enc

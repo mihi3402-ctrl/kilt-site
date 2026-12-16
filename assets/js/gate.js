@@ -119,13 +119,14 @@
     var hero = d.youtube
       ? '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(d.youtube) +
         '?rel=0&playsinline=1" title="' + esc(d.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-      : '<img src="' + d.hero + '" alt="' + esc(d.title) + '"><span class="play" aria-hidden="true"></span>' +
-        (G.trial ? '<p class="hero-note">動画は YouTube に上げたら、ここで再生できます（試作）</p>' : "");
+      : '<img src="' + d.hero + '" alt="' + esc(d.title) + '">' +   // 動画が無いうちは、本番では再生の印を出さない
+        (G.trial ? '<span class="play" aria-hidden="true"></span><p class="hero-note">動画は YouTube に上げたら、ここで再生できます（試作）</p>' : "");
     var approach = d.approach.length ? d.approach : (G.trial ? ["", "", ""] : []);
     var credits = d.credits.slice();
     if (G.trial && credits.length < 2) { credits.push(["Director", ""], ["Cinematographer", ""], ["Editor", ""]); }
     var role = d.role || (G.trial ? "" : null);
-    var h = "";
+    var h = "", sec = 0;
+    var no = function () { sec += 1; return '<span class="en num"><span>0' + sec + "</span></span>"; };   // 出す欄だけで番号をふる
     h += '<div class="work-hero' + (d.vertical ? " v" : "") + '">' + hero + "</div>";
     h += '<div class="wrap">';
     h += '<div class="work-meta"><div><p class="en work-tags"><span>' + esc(d.tags.join(" / ")) + "</span></p>" +
@@ -135,19 +136,19 @@
     }
     h += "</div>";
     if (approach.length) {
-      h += '<h2 class="label"><span class="en num"><span>01</span></span><span class="en"><span>APPROACH</span></span><span class="jp">なぜこう作ったか</span></h2><ol class="approach">';
+      h += '<h2 class="label">' + no() + '<span class="en"><span>APPROACH</span></span><span class="jp">なぜこう作ったか</span></h2><ol class="approach">';
       approach.forEach(function (t, i) {
         h += '<li><span class="en n"><span>0' + (i + 1) + "</span></span><p>" +
           (t ? esc(t) : ph("ここに1行。なぜこう作ったか（作品ごとに本人に聞いて書く）")) + "</p></li>";
       });
       h += "</ol>";
     }
-    h += '<h2 class="label"><span class="en num"><span>02</span></span><span class="en"><span>CREDITS</span></span></h2><dl class="credits">';
+    h += '<h2 class="label">' + no() + '<span class="en"><span>CREDITS</span></span></h2><dl class="credits">';
     credits.forEach(function (c) {
       h += "<div><dt>" + esc(c[0]) + "</dt><dd>" + (c[1] ? esc(c[1]) : ph("（本人に聞いて書く）")) + "</dd></div>";
     });
     h += "</dl>";
-    h += '<h2 class="label"><span class="en num"><span>03</span></span><span class="en"><span>STILLS</span></span><span class="jp">場面写真</span></h2>';
+    h += '<h2 class="label">' + no() + '<span class="en"><span>STILLS</span></span><span class="jp">場面写真</span></h2>';
     h += '<div class="stills' + (d.vertical ? " v" : "") + '">' + d.stills.map(function (s, i) {
       return '<img src="' + s + '" alt="' + esc(d.title) + " 場面" + (i + 1) + '" loading="lazy">';
     }).join("") + "</div>";
