@@ -1,6 +1,6 @@
 /* KILT Creative Agency — 作品一覧と作品ページの鍵
    中身は暗号の形（KLT1: iv 16 + AES-256-CBC + HMAC-SHA256 32）。パスワードから PBKDF2 で鍵を作って戻す。
-   一度通ったら、この端末に30日だけ鍵を覚えておく。 */
+   一度通ったら、そのタブを閉じるまでだけ鍵を覚えておく（一覧と作品ページを行き来できるように）。閉じたら忘れる。 */
 (function () {
   "use strict";
   var G = window.KILT_GATE;
@@ -48,15 +48,18 @@
     });
   }
 
+  // 前の作り（30日覚える・12/16 まで）で端末に残った鍵を消す
+  try { localStorage.removeItem(STORE); } catch (e) { /* なし */ }
+
   function saved() {
     try {
-      var o = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (o && o.salt === G.salt && o.exp > Date.now()) { return unb64(o.k); }
+      var o = JSON.parse(sessionStorage.getItem(STORE) || "null");
+      if (o && o.salt === G.salt) { return unb64(o.k); }
     } catch (e) { /* 覚えていない */ }
     return null;
   }
   function remember(dk) {
-    try { localStorage.setItem(STORE, JSON.stringify({ k: b64(dk), salt: G.salt, exp: Date.now() + 30 * 864e5 })); } catch (e) { /* 覚えられなくても見られる */ }
+    try { sessionStorage.setItem(STORE, JSON.stringify({ k: b64(dk), salt: G.salt })); } catch (e) { /* 覚えられなくても見られる */ }
   }
 
   function show(data) {
@@ -178,7 +181,7 @@
   if (dk) {
     open(dk).then(show).catch(function (err) {
       if (err && err.message === "notfound") { notFound(); return; }
-      try { localStorage.removeItem(STORE); } catch (e) { /* なし */ }
+      try { sessionStorage.removeItem(STORE); } catch (e) { /* なし */ }
       gate.hidden = false;
     });
   } else {
