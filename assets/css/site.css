@@ -202,6 +202,10 @@ body.top { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* CONTACT */
 .page-contact .lead { margin-top: 28px; }
+.mail { text-decoration: underline; text-decoration-color: #6a6a6a; text-underline-offset: 5px; overflow-wrap: anywhere; transition: text-decoration-color .3s; }
+.mail:hover { text-decoration-color: var(--white); }
+.contact-mail { margin-top: 34px; font-size: 20px; color: var(--white); }
+.contact-mail span { display: block; font-size: 14px; color: var(--mute); margin-bottom: 6px; }
 .contact { max-width: 840px; margin-top: 50px; display: flex; flex-direction: column; gap: 26px; }
 .contact label { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--mute); }
 .contact input, .contact textarea {
